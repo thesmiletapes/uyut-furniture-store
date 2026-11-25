@@ -14,6 +14,7 @@ public partial class MainWindowBedin : Window
     {
         InitializeComponent();
         UiHelper.ApplyWindowDefaults(this);
+        UiHelper.AttachDigitsOnly(MaxWidthBox, MaxDepthBox, MaxPriceBox);
         BindHeaderUser();
         LoadCategories();
         _isInitialized = true;

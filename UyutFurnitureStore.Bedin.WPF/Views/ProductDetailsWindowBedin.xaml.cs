@@ -15,7 +15,7 @@ public partial class ProductDetailsWindowBedin : Window
         InitializeComponent();
         UiHelper.ApplyWindowDefaults(this);
 
-        Title = $"{product.Name} — Магазин мебели «Уют»";
+        Title = $"{product.Name} - Магазин мебели «Уют»";
         ProductImage.Source = ImageHelper.LoadProductImage(product.ImagePath, product.CategoryName);
         CategoryText.Text = product.CategoryName;
         StockText.Text = product.StockDisplay;
