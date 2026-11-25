@@ -35,6 +35,19 @@ public static class AppSession
         Cart.Add(new CartItem(product, quantity));
     }
 
+    public static void SeedStarterCartIfEmpty()
+    {
+        if (Cart.Count > 0) return;
+
+        var starterItems = ProductService.GetFiltered(null, null, null, null, null, true)
+            .OrderBy(p => p.Id)
+            .Take(2)
+            .ToList();
+
+        foreach (var item in starterItems)
+            AddToCart(item, 1);
+    }
+
     public static void ClearCart() => Cart.Clear();
 
     public static void SignOut()

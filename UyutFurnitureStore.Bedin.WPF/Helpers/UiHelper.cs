@@ -1,11 +1,14 @@
+using System.Text.RegularExpressions;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace UyutFurnitureStore.Bedin.WPF.Helpers;
 
 /// <summary>
-/// Единые диалоги сообщений, безопасное выполнение и базовая настройка окон.
+/// Единые диалоги сообщений, валидация ввода, безопасное выполнение и базовая настройка окон.
 /// </summary>
-public static class UiHelper
+public static partial class UiHelper
 {
     public static void ShowError(string message, string title = "Ошибка")
         => MessageBox.Show(message, title, MessageBoxButton.OK, MessageBoxImage.Error);
@@ -40,4 +43,24 @@ public static class UiHelper
         if (icon is not null)
             window.Icon = icon;
     }
+
+    public static void AttachDigitsOnly(params TextBox[] boxes)
+    {
+        foreach (var box in boxes)
+        {
+            box.PreviewTextInput += (_, e) => e.Handled = !DigitsOnlyRegex().IsMatch(e.Text);
+            DataObject.AddPastingHandler(box, (_, e) =>
+            {
+                if (!e.DataObject.GetDataPresent(DataFormats.Text) ||
+                    e.DataObject.GetData(DataFormats.Text) is not string text ||
+                    !DigitsOnlyRegex().IsMatch(text))
+                {
+                    e.CancelCommand();
+                }
+            });
+        }
+    }
+
+    [GeneratedRegex("^[0-9]+$")]
+    private static partial Regex DigitsOnlyRegex();
 }
