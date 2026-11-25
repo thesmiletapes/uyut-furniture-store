@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="UyutFurnitureStore.Bedin.WPF/UyutFurnitureStore.Bedin.WPF.csproj" />
+  <Project Path="UyutFurnitureStore.Bedin.Tests/UyutFurnitureStore.Bedin.Tests.csproj" />
 </Solution>
