@@ -1,0 +1,15 @@
+# ENV
+.env
+.env.local
+
+# IDE
+.vs/
+
+# C#, WPF
+bin/
+obj/
+.vs/
+*.user
+
+# DOCS
+.other/
