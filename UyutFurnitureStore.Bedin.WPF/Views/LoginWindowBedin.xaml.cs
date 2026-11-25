@@ -35,6 +35,7 @@ public partial class LoginWindowBedin : Window
             }
 
             AppSession.CurrentUser = user;
+            AppSession.SeedStarterCartIfEmpty();
             var main = new MainWindowBedin();
             main.Show();
             Close();
