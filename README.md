@@ -28,7 +28,7 @@
    Copy-Item .env.example .env
    ```
 
-2. Запустите контейнеры PostgreSQL 18 и PgAdmin 4 через Docker Desktop:
+2. Запустите контейнеры PostgreSQL и PgAdmin через Docker Desktop:
 
    ```powershell
    docker compose up -d
@@ -49,22 +49,22 @@
 
 ```text
 UyutFurnitureStore_Bedin/
-├── db/
-│   ├── create.sql                         # Схема из 5 таблиц: users, categories, products, orders, order_items
-│   └── seed.sql                           # Начальное наполнение (24 товара, 4 категории, 3 пользователя, 9 заказов)
-├── docker-compose.yml                     # Контейнеры PostgreSQL 18 и PgAdmin 4
-├── .env.example                           # Шаблон переменных окружения без секретов
-├── UyutFurnitureStore.Bedin.WPF/          # Основное WPF-приложение
-│   ├── Assets/
-│   │   ├── Fonts/                         # Шрифт Montserrat (Regular, Medium, SemiBold, Bold)
-│   │   └── Images/                        # Фотографии товаров и logo.png
-│   ├── Data/Db.cs                         # Подключение к PostgreSQL, чтение .env, транзакции и SHA-256
-│   ├── Helpers/                           # AppSession, ImageHelper, UiHelper, конвертеры XAML
-│   ├── Models/                            # User, Category, Product, CartItem, OrderRecord
-│   ├── Services/                          # AuthService, CategoryService, ProductService, OrderService
-│   ├── Styles/Theme.xaml                  # Цвета ТЗ (#144E88, #BEDAF4, #FF6E00, #FFFFFF), шрифт, скругления, тени
-│   └── Views/                             # 9 окон (<Function>WindowBedin) и BrandLogoControl
-└── UyutFurnitureStore.Bedin.Tests/        # Интеграционные тесты сервисов и БД
+  db/
+    create.sql                       # Схема из 5 таблиц: users, categories, products, orders, order_items
+    seed.sql                         # Начальное наполнение (24 товара, 4 категории, 3 пользователя, 9 заказов)
+  docker-compose.yml                 # Контейнеры PostgreSQL 18 и PgAdmin 4
+  .env.example                       # Шаблон переменных окружения без секретов
+  UyutFurnitureStore.Bedin.Tests/    # Интеграционные тесты сервисов и БД
+  UyutFurnitureStore.Bedin.WPF/      # Основное WPF-приложение
+    Assets/
+      Fonts/                         # Шрифт Montserrat (Regular, Medium, SemiBold, Bold)
+      Images/                        # Фотографии товаров и logo.png
+    Data/Db.cs                       # Подключение к PostgreSQL, чтение .env, транзакции и SHA-256
+    Helpers/                         # AppSession, ImageHelper, UiHelper, конвертеры XAML
+    Models/                          # User, Category, Product, CartItem, OrderRecord
+    Services/                        # AuthService, CategoryService, ProductService, OrderService
+    Styles/Theme.xaml                # Цвета ТЗ (#144E88, #BEDAF4, #FF6E00, #FFFFFF), шрифт, скругления, тени
+    Views/                           # 9 окон (<Function>WindowBedin) и BrandLogoControl
 ```
 
 ## 5. ОКНА ПРИЛОЖЕНИЯ
