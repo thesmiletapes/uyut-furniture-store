@@ -15,6 +15,7 @@ public partial class ProductEditWindowBedin : Window
     {
         InitializeComponent();
         UiHelper.ApplyWindowDefaults(this);
+        UiHelper.AttachDigitsOnly(WidthBox, DepthBox, HeightBox, StockBox);
 
         var categories = AppSession.CategoryService.GetAll();
         CategoryBox.ItemsSource = categories;
@@ -22,7 +23,7 @@ public partial class ProductEditWindowBedin : Window
         if (existing is null)
         {
             HeadingText.Text = "Добавление товара";
-            Title = "Добавление товара — Магазин мебели «Уют»";
+            Title = "Добавление товара - Магазин мебели «Уют»";
             if (categories.Count > 0) CategoryBox.SelectedIndex = 0;
             StockBox.Text = "5";
             UpdatePreview();
@@ -31,7 +32,7 @@ public partial class ProductEditWindowBedin : Window
 
         _editingId = existing.Id;
         HeadingText.Text = $"Редактирование: {existing.Name}";
-        Title = "Редактирование товара — Магазин мебели «Уют»";
+        Title = "Редактирование товара - Магазин мебели «Уют»";
 
         NameBox.Text = existing.Name;
         CategoryBox.SelectedValuePath = nameof(Category.Id);

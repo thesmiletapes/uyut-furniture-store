@@ -1,7 +1,7 @@
 <Window x:Class="UyutFurnitureStore.Bedin.WPF.Views.AdminWindowBedin"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Панель администратора — Магазин мебели «Уют»"
+        Title="Панель администратора - Магазин мебели «Уют»"
         Width="1120" Height="680"
         MinWidth="920" MinHeight="560"
         WindowStartupLocation="CenterOwner">
@@ -11,14 +11,17 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <DockPanel Grid.Row="0" Margin="0,0,0,14">
-            <TextBlock Text="Панель администратора"
+        <DockPanel Grid.Row="0" Margin="0,0,0,14" LastChildFill="False">
+            <TextBlock DockPanel.Dock="Left"
+                       Text="Панель администратора"
                        FontSize="22"
                        FontWeight="Bold"
-                       Foreground="{StaticResource PrimaryBrush}" />
+                       Foreground="{StaticResource PrimaryBrush}"
+                       VerticalAlignment="Center" />
             <Button DockPanel.Dock="Right"
                     Content="Закрыть"
                     Style="{StaticResource OutlineButton}"
+                    Padding="18,8"
                     IsCancel="True" />
         </DockPanel>
 
@@ -32,7 +35,7 @@
                             <RowDefinition Height="*" />
                         </Grid.RowDefinitions>
 
-                        <DockPanel Grid.Row="0" Margin="0,0,0,12">
+                        <DockPanel Grid.Row="0" Margin="0,0,0,12" LastChildFill="False">
                             <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
                                 <TextBox x:Name="AdminSearchBox"
                                          Style="{StaticResource RoundedTextBox}"
@@ -40,21 +43,20 @@
                                          TextChanged="OnSearchChanged" />
                                 <Button Content="Обновить"
                                         Style="{StaticResource SecondaryButton}"
-                                        Margin="10,0,0,0"
+                                        Height="38"
+                                        Margin="12,0,0,0"
                                         Click="OnRefreshProductsClick" />
                             </StackPanel>
 
                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                                <Button Content="+ Добавить товар"
+                                <Button Content="Добавить"
                                         Style="{StaticResource AccentButton}"
-                                        Margin="0,0,10,0"
+                                        Height="38"
+                                        Margin="0,0,12,0"
                                         Click="OnAddProductClick" />
-                                <Button Content="Изменить"
-                                        Style="{StaticResource PrimaryButton}"
-                                        Margin="0,0,10,0"
-                                        Click="OnEditProductClick" />
                                 <Button Content="Удалить"
                                         Style="{StaticResource DangerButton}"
+                                        Height="38"
                                         Click="OnDeleteProductClick" />
                             </StackPanel>
                         </DockPanel>
@@ -94,8 +96,9 @@
                             <RowDefinition Height="*" />
                         </Grid.RowDefinitions>
 
-                        <DockPanel Grid.Row="0" Margin="0,0,0,12">
-                            <TextBlock Text="Управление статусами заказов"
+                        <DockPanel Grid.Row="0" Margin="0,0,0,12" LastChildFill="False">
+                            <TextBlock DockPanel.Dock="Left"
+                                       Text="Управление статусами заказов"
                                        FontSize="14"
                                        FontWeight="SemiBold"
                                        VerticalAlignment="Center" />
@@ -106,6 +109,7 @@
                                           Margin="0,0,10,0" />
                                 <Button Content="Применить статус"
                                         Style="{StaticResource PrimaryButton}"
+                                        Height="38"
                                         Click="OnUpdateOrderStatusClick" />
                             </StackPanel>
                         </DockPanel>

@@ -1,7 +1,7 @@
 <Window x:Class="UyutFurnitureStore.Bedin.WPF.Views.ProductEditWindowBedin"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Карточка редактирования товара — Магазин мебели «Уют»"
+        Title="Карточка редактирования товара - Магазин мебели «Уют»"
         Width="740" Height="640"
         MinWidth="680" MinHeight="590"
         WindowStartupLocation="CenterOwner"
