@@ -35,10 +35,13 @@ public static class ImageHelper
     public static ImageSource? TryLoadWindowIcon()
     {
         var ico = ResolveAssetPath("Assets/logo.ico") ?? ResolveAssetPath("Assets/Images/logo.ico");
-        if (ico is not null)
+        if (ico is not null && File.Exists(ico))
         {
-            var bmp = TryLoadBitmap(ico);
-            if (bmp is not null) return bmp;
+            return BitmapFrame.Create(
+                new Uri(ico, UriKind.Absolute),
+                BitmapCreateOptions.PreservePixelFormat,
+                BitmapCacheOption.OnLoad
+            );
         }
 
         return LoadLogoPng();
