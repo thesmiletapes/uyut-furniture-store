@@ -1,0 +1,145 @@
+<Window x:Class="UyutFurnitureStore.Bedin.WPF.Views.ProductEditWindowBedin"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Карточка редактирования товара — Магазин мебели «Уют»"
+        Width="740" Height="640"
+        MinWidth="680" MinHeight="590"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanMinimize">
+    <Grid Margin="22">
+        <Border Style="{StaticResource SurfaceCard}" Padding="24">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock x:Name="HeadingText"
+                           Grid.Row="0"
+                           Text="Добавление товара"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           Foreground="{StaticResource PrimaryBrush}"
+                           Margin="0,0,0,16" />
+
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="22" />
+                        <ColumnDefinition Width="230" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Левая колонка: поля характеристик -->
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Название *" Style="{StaticResource FieldLabel}" />
+                        <TextBox x:Name="NameBox" Style="{StaticResource RoundedTextBox}" Height="36" Margin="0,0,0,10" />
+
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="12" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Категория *" Style="{StaticResource FieldLabel}" />
+                                <ComboBox x:Name="CategoryBox" Style="{StaticResource RoundedComboBox}" DisplayMemberPath="Name" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Материал *" Style="{StaticResource FieldLabel}" />
+                                <TextBox x:Name="MaterialBox" Style="{StaticResource RoundedTextBox}" Height="38" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="10" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="10" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Ширина (см) *" Style="{StaticResource FieldLabel}" />
+                                <TextBox x:Name="WidthBox" Style="{StaticResource RoundedTextBox}" Height="36" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Глубина (см) *" Style="{StaticResource FieldLabel}" />
+                                <TextBox x:Name="DepthBox" Style="{StaticResource RoundedTextBox}" Height="36" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="4">
+                                <TextBlock Text="Высота (см) *" Style="{StaticResource FieldLabel}" />
+                                <TextBox x:Name="HeightBox" Style="{StaticResource RoundedTextBox}" Height="36" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="12" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Цена (₽) *" Style="{StaticResource FieldLabel}" />
+                                <TextBox x:Name="PriceBox" Style="{StaticResource RoundedTextBox}" Height="36" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Остаток (шт.) *" Style="{StaticResource FieldLabel}" />
+                                <TextBox x:Name="StockBox" Style="{StaticResource RoundedTextBox}" Height="36" />
+                            </StackPanel>
+                        </Grid>
+
+                        <TextBlock Text="Описание" Style="{StaticResource FieldLabel}" />
+                        <TextBox x:Name="DescriptionBox"
+                                 Style="{StaticResource RoundedTextBox}"
+                                 Height="96"
+                                 TextWrapping="Wrap"
+                                 AcceptsReturn="True"
+                                 VerticalContentAlignment="Top"
+                                 Padding="10,8" />
+                    </StackPanel>
+
+                    <!-- Правая колонка: фото товара -->
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Фотография" Style="{StaticResource FieldLabel}" />
+                        <Border Height="190"
+                                CornerRadius="12"
+                                ClipToBounds="True"
+                                Background="{StaticResource SecondaryLightBrush}"
+                                BorderBrush="{StaticResource BorderBrushLight}"
+                                BorderThickness="1"
+                                Margin="0,0,0,10">
+                            <Image x:Name="PreviewImage" Stretch="UniformToFill" />
+                        </Border>
+
+                        <Button Content="Выбрать фото..."
+                                Style="{StaticResource SecondaryButton}"
+                                Height="38"
+                                Click="OnChoosePhotoClick"
+                                Margin="0,0,0,8" />
+
+                        <TextBlock Text="Относительный путь в БД:" Style="{StaticResource FieldLabel}" />
+                        <TextBox x:Name="ImagePathBox"
+                                 Style="{StaticResource RoundedTextBox}"
+                                 Height="36"
+                                 FontSize="12"
+                                 TextChanged="OnImagePathChanged" />
+                    </StackPanel>
+                </Grid>
+
+                <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+                    <Button Content="Отмена"
+                            Style="{StaticResource OutlineButton}"
+                            Width="110"
+                            IsCancel="True"
+                            Margin="0,0,10,0" />
+                    <Button Content="Сохранить"
+                            Style="{StaticResource AccentButton}"
+                            Width="150"
+                            IsDefault="True"
+                            Click="OnSaveClick" />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
